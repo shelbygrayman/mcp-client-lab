@@ -76,5 +76,23 @@
     "family": "value-constraints",
     "outputSchema": true,
     "callOutcome": "call:OUTPUT_REJECTED"
+  },
+  {
+    "name": "value-constraints-invalid-minimum",
+    "family": "value-constraints",
+    "outputSchema": true,
+    "callOutcome": "call:OUTPUT_REJECTED"
+  },
+  {
+    "name": "value-constraints-invalid-enum",
+    "family": "value-constraints",
+    "outputSchema": true,
+    "callOutcome": "call:OUTPUT_REJECTED"
+  },
+  {
+    "name": "value-constraints-invalid-additional-property",
+    "family": "value-constraints",
+    "outputSchema": true,
+    "callOutcome": "call:OUTPUT_REJECTED"
   }
 ]

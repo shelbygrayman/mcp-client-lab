@@ -24,7 +24,7 @@ const report = {
   version: 2, fixtureCount: cases.length, schemaFamilies: [...new Set(cases.filter(c => c.outputSchema).map(c => c.family))], repeats: 3, cpu: cpus()[0]?.model, memoryBytes: totalmem(), lockfileSha256: createHash('sha256').update(readFileSync(new URL('../package-lock.json', import.meta.url))).digest('hex'), node: process.version, platform: process.platform, arch: process.arch,
   measuredAt: new Date().toISOString(), elapsedMs: Math.round(performance.now() - started),
   total: results.length, agreed: results.filter(r => r.agrees).length,
-  scope: 'Thirteen synthetic fixtures across six output-schema families and one control; two pinned TypeScript SDK clients; two Node runtime profiles; two validators; three repeats. Not a desktop-client or production-server benchmark.',
+  scope: `${cases.length} synthetic fixtures across six output-schema families and one control; two pinned TypeScript SDK clients; two Node runtime profiles; two validators; three repeats. Not a desktop-client or production-server benchmark.`,
   results
 };
 mkdirSync('reports', { recursive: true });
