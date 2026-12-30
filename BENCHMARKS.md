@@ -1,8 +1,27 @@
 # Reproduction evidence
 
+## Isolated value constraints
+
+**384/384 outcomes matched the predeclared expectations** on Node v22.22.3,
+Linux x64 (88,237 ms including process startup). The 16 fixtures still cover
+six schema families and one no-schema control. Across both SDKs, runtimes,
+validators and three repeats, there were 132 passes, 162 call rejections and
+90 discovery blocks.
+
+The three new captures use the schema and result from `value-constraints-valid`,
+changing just one thing each: a count below the minimum, a status outside the
+enum, or one additional property. Each produced 18 `call:OUTPUT_REJECTED`
+outcomes and six `discovery:CODEGEN_BLOCKED` outcomes. The latter are the
+default validator in the no-codegen runtime, where discovery fails before a
+call can test the keyword. For the valid counterpart those same six profiles
+blocked at discovery and the other 18 passed.
+
+Run `npm run benchmark` to regenerate the complete report, including any
+mismatches. The checked-in report below describes the earlier corpus.
+
 ## v0.2 verification, 11 November 2026
 
-After adding profile selection, all **312/312** full-matrix outcomes still matched the fixed expectations. Eight regression tests passed, including selected-profile acceptance, invalid-output rejection, invalid options and unchanged default/demo behavior. Measured on Node v24.22.1, Linux x64, AMD EPYC 9V74; wall time 58,495 ms including process startup. The current [raw report](reports/benchmark.json) records all outcomes and the v0.2 lockfile hash. This reruns the existing thirteen-fixture corpus; it adds no new schema families or real-client certification.
+After adding profile selection, all **312/312** full-matrix outcomes still matched the fixed expectations. Eight regression tests passed, including selected-profile acceptance, invalid-output rejection, invalid options and unchanged default/demo behavior. Measured on Node v24.22.1, Linux x64, AMD EPYC 9V74; wall time 58,495 ms including process startup. The November [raw report](reports/benchmark.json) records all outcomes and the v0.2 lockfile hash. This reruns the existing thirteen-fixture corpus; it adds no new schema families or real-client certification.
 
 A packed installation was also run outside the checkout and reproduced the eight-profile demo. GitHub CI status is reported separately from these local measurements.
 
